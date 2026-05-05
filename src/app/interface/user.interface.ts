@@ -11,7 +11,7 @@ export interface User {
   imageUrl?: string;
   enabled: boolean;
   isNotLocked: boolean;
-  isUsingMfa: boolean;
+  using2FA: boolean;
   createdAt: Date;
   roleName: string;
   permissions: string;

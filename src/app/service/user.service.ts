@@ -23,6 +23,7 @@ export class UserService {
       .pipe(tap(console.log), catchError(this.handleError));
 
   private handleError(error: HttpErrorResponse): Observable<never> {
+    console.log(error);
     let errorMessage: string;
 
     if (error.error instanceof ErrorEvent) {
@@ -30,6 +31,8 @@ export class UserService {
     } else {
       if (error.error?.reason) {
         errorMessage = error.error.reason as string;
+        console.log(error.error);
+        console.log(error);
       } else {
         errorMessage = `Server returned code: ${error.status}, error message is: ${error.message}`;
       }
